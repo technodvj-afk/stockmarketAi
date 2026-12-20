@@ -1,38 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StockMarket AI</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockMarket AI · Learn the stock market, lesson by lesson</title>
+<meta name="description" content="A free, beginner-friendly stock market course: basics, charts, candlesticks, support and resistance, and a complete price-action strategy.">
+<meta property="og:title" content="StockMarket AI · Learn the stock market, lesson by lesson">
+<meta property="og:description" content="A free, beginner-friendly stock market course: basics, charts, candlesticks, support and resistance, and a complete price-action strategy.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1f3a'/%3E%3Cpolyline points='4 16 9 11 13 14 20 7' fill='none' stroke='%234ade80' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header>
-    <h1>📈 StockMarket <span>AI</span></h1>
-    <p>Simple stock insights powered by technical-analysis AI</p>
-  </header>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></span>StockMarket <span class="ai">AI</span></a>
+  <nav class="nav"><a href="index.html" class="active">Home</a><a href="learn/index.html">Course</a><a href="tools/index.html">Tools</a><a class="cta" href="learn/01-what-is-the-stock-market.html">Start learning</a></nav>
+</div></header>
 
-  <main>
-    <section class="card">
-      <h2>Watchlist</h2>
-      <div id="watchlist"></div>
-    </section>
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Free course · 15 lessons</div>
+    <h1>Learn the stock market, one lesson at a time.</h1>
+    <p class="lead">From “what is a share?” to a complete, rule-based price-action strategy. Plain English, clear diagrams and a quick self-check at the end of every lesson.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="learn/01-what-is-the-stock-market.html">Start Lesson 1 →</a>
+      <a class="btn btn-ghost" href="tools/index.html">Try the AI tools</a>
+    </div>
+  </div>
+  <div class="hero-card"><svg viewBox="0 0 300 220" role="img" aria-label="An uptrend: higher highs and higher lows"><polyline points="15,200 65,140 105,172 165,95 205,130 275,40" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><text x="15" y="220" fill="#e2e8f0" font-size="13" font-weight="700" text-anchor="middle">L</text><text x="65" y="130" fill="#e2e8f0" font-size="13" font-weight="700" text-anchor="middle">H</text><text x="105" y="192" fill="#16a34a" font-size="13" font-weight="700" text-anchor="middle">HL</text><text x="165" y="85" fill="#16a34a" font-size="13" font-weight="700" text-anchor="middle">HH</text><text x="205" y="150" fill="#16a34a" font-size="13" font-weight="700" text-anchor="middle">HL</text><text x="275" y="30" fill="#16a34a" font-size="13" font-weight="700" text-anchor="middle">HH</text>
+    <text x="150" y="214" fill="#94a3b8" font-size="12" font-weight="600" text-anchor="middle">Higher highs + higher lows = uptrend</text></svg></div>
+</div></section>
 
-    <section class="card">
-      <div class="row">
-        <h2 id="chart-title">Chart</h2>
-        <span id="chart-price"></span>
-      </div>
-      <canvas id="chart" width="800" height="300"></canvas>
-      <button id="analyze">🤖 Ask AI for insight</button>
-      <div id="insight" class="insight hidden"></div>
-    </section>
-  </main>
+<div class="wrap"><div class="stats">
+  <div class="stat"><b>15</b><span>Step-by-step lessons</span></div>
+  <div class="stat"><b>~1.6 hrs</b><span>Total reading time</span></div>
+  <div class="stat"><b>8</b><span>Candlestick patterns</span></div>
+  <div class="stat"><b>1</b><span>Complete strategy</span></div>
+</div></div>
 
-  <footer>
-    Demo data is simulated. Not financial advice.
-  </footer>
+<section class="block"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Curriculum</div><h2>What you'll learn</h2>
+  <p>Four parts that take you from the basics to a strategy you can backtest. Your progress is saved in this browser.</p></div>
+  <div class="parts"><div class="part"><h3>Part 1 · Market basics</h3><div class="part-sub">How the market works and who is in it</div><ol><li data-lesson="what-is-the-stock-market"><a href="learn/01-what-is-the-stock-market.html"><span class="num">1</span>What Is the Stock Market?<span class="mins">6 min</span></a></li><li data-lesson="market-segments"><a href="learn/02-market-segments.html"><span class="num">2</span>Market Segments<span class="mins">5 min</span></a></li><li data-lesson="investing-trading-hedging"><a href="learn/03-investing-trading-hedging.html"><span class="num">3</span>Investing, Trading & Hedging<span class="mins">7 min</span></a></li><li data-lesson="market-participants"><a href="learn/04-market-participants.html"><span class="num">4</span>Who's Who in the Market<span class="mins">6 min</span></a></li><li data-lesson="brokers-and-demat"><a href="learn/05-brokers-and-demat.html"><span class="num">5</span>Brokers & Demat Account<span class="mins">5 min</span></a></li></ol></div><div class="part"><h3>Part 2 · Mindset & charts</h3><div class="part-sub">Thinking like a trader and reading price</div><ol><li data-lesson="trading-mindset"><a href="learn/06-trading-mindset.html"><span class="num">6</span>The Trading Mindset<span class="mins">8 min</span></a></li><li data-lesson="price-charts-candles"><a href="learn/07-price-charts-candles.html"><span class="num">7</span>Price, Charts & Candles<span class="mins">8 min</span></a></li></ol></div><div class="part"><h3>Part 3 · Price action</h3><div class="part-sub">Trend, levels and candle signals</div><ol><li data-lesson="swings-and-trend"><a href="learn/08-swings-and-trend.html"><span class="num">8</span>Swings & Trend<span class="mins">7 min</span></a></li><li data-lesson="change-in-trend"><a href="learn/09-change-in-trend.html"><span class="num">9</span>Change in Trend<span class="mins">5 min</span></a></li><li data-lesson="support-resistance"><a href="learn/10-support-resistance.html"><span class="num">10</span>Support, Resistance, Breakout & Retest<span class="mins">7 min</span></a></li><li data-lesson="candlestick-patterns"><a href="learn/11-candlestick-patterns.html"><span class="num">11</span>Candlestick Patterns<span class="mins">8 min</span></a></li></ol></div><div class="part"><h3>Part 4 · The strategy</h3><div class="part-sub">Rules you can follow, test and repeat</div><ol><li data-lesson="the-strategy"><a href="learn/12-the-strategy.html"><span class="num">12</span>The Strategy: 4 Conditions<span class="mins">9 min</span></a></li><li data-lesson="forecasting-the-trade"><a href="learn/13-forecasting-the-trade.html"><span class="num">13</span>Forecasting: Ready or Wait?<span class="mins">4 min</span></a></li><li data-lesson="practice-examples"><a href="learn/14-practice-examples.html"><span class="num">14</span>Practice Examples<span class="mins">7 min</span></a></li><li data-lesson="checklist-and-glossary"><a href="learn/15-checklist-and-glossary.html"><span class="num">15</span>Final Checklist & Glossary<span class="mins">5 min</span></a></li></ol></div></div>
+</div></section>
 
-  <script src="app.js"></script>
+<section class="block soft"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Why this course</div><h2>Built for complete beginners</h2></div>
+  <div class="features">
+    <div class="feature"><div class="icon" style="background:#ecfdf3">📈</div><h3>Clear diagrams</h3><p>Every idea, from a single candle to a full trade setup, is drawn as a clean chart.</p></div>
+    <div class="feature"><div class="icon" style="background:#eff6ff">🧭</div><h3>One simple strategy</h3><p>Trend, retest, signal candle, break. Four conditions with an exact entry, stop-loss and target.</p></div>
+    <div class="feature"><div class="icon" style="background:#fffbeb">🛡️</div><h3>Risk first</h3><p>Learn why position sizing and discipline matter more than any indicator.</p></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="cta-band">
+    <div><h2>Put the lessons to work</h2><p>Read trend signals with the AI insight demo, and size every trade with the risk calculator.</p></div>
+    <a class="btn btn-primary" href="tools/index.html">Open the tools →</a>
+  </div>
+</div></section>
+<footer class="site"><div class="wrap">
+  <div><b style="color:#0f172a">StockMarket AI</b><br>Free stock market lessons for beginners.</div>
+  <p class="disc">For education only. Nothing on this site is investment advice or a recommendation to buy or sell any security. Trading involves risk of loss. Consult a SEBI-registered adviser before investing.</p>
+</div></footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

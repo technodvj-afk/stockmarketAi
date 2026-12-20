@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockMarket AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📈 StockMarket <span>AI</span></h1>
+    <p>Simple stock insights powered by technical-analysis AI</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Watchlist</h2>
+      <div id="watchlist"></div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2 id="chart-title">Chart</h2>
+        <span id="chart-price"></span>
+      </div>
+      <canvas id="chart" width="800" height="300"></canvas>
+      <button id="analyze">🤖 Ask AI for insight</button>
+      <div id="insight" class="insight hidden"></div>
+    </section>
+  </main>
+
+  <footer>
+    Demo data is simulated. Not financial advice.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

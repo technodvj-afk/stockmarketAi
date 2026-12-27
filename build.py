@@ -75,7 +75,7 @@ def page(lg, rel, title, desc, body, active="", extra_js=""):
 <body>
 <header class="topbar"><div class="wrap">
   <a class="brand" href="{base}index.html">{LOGO}StockMarket <span class="ai">AI</span></a>
-  <nav class="nav">{nav("learn/index.html", U["nav_course"], "learn")}{nav("tools/index.html", U["nav_tools"], "tools")}{nav("tools/ipo.html", U["nav_ipo"], "ipo")}{nav("tools/mf.html", U["nav_mf"], "mf")}
+  <nav class="nav">{nav("learn/index.html", U["nav_course"], "learn")}{nav("tools/index.html", U["nav_tools"], "tools")}{nav("tools/ipo.html", U["nav_ipo"], "ipo")}{nav("tools/mf.html", U["nav_mf"], "mf")}{nav("tools/planner.html", U["nav_pl"], "planner")}
     <span class="lang-switch" aria-label="Language">{switch}</span>
     <a class="cta" href="{base}learn/{lg.L[0]['file']}">{U["nav_start"]}</a></nav>
 </div></header>
@@ -211,6 +211,10 @@ def build_home(lg):
   <div class="cta-band alt">
     <div><h2>{U["mf_band_h"]}</h2><p>{U["mf_band_p"]}</p></div>
     <a class="btn btn-primary" href="tools/mf.html">{U["mf_band_btn"]}</a>
+  </div>
+  <div class="cta-band">
+    <div><h2>{U["pl_band_h"]}</h2><p>{U["pl_band_p"]}</p></div>
+    <a class="btn btn-primary" href="tools/planner.html">{U["pl_band_btn"]}</a>
   </div>
   <div class="cta-band alt">
     <div><h2>{U["cta_h"]}</h2><p>{U["cta_p"]}</p></div>
@@ -352,6 +356,73 @@ def build_mf(lg):
     return page(lg, "tools/mf.html", f"{U['mf_title']} · {SITE}", U["mf_desc"], body, "mf", js)
 
 
+def build_planner(lg):
+    U = lg.UI
+
+    def fld(i, k, mn, mx="", st=1):
+        return f'<div><label for="{i}">{U[k]}</label><input type="number" id="{i}" data-k="{i}" min="{mn}" max="{mx}" step="{st}"></div>'
+
+    def sec(i, h, inner, hid=""):
+        idattr = f' id="{hid}"' if hid else ""
+        return f'<section class="pl-sec" id="{i}"><div class="wrap"><h2{idattr}>{h}</h2>{inner}</div></section>'
+
+    secs = [("you", "pl_s_you"), ("ef", "pl_s_ef"), ("plans", "pl_s_plans"), ("mix", "pl_s_mix"),
+            ("future", "pl_s_future"), ("goals", "pl_s_goals"), ("nw", "pl_s_nw"), ("check", "pl_s_check")]
+    subnav = "".join(f'<a href="#{i}">{U[k]}</a>' for i, k in secs)
+    you = (f'<p class="cap">{U["pl_you_cap"]}</p><div class="pl-fields">'
+           + fld("age", "pl_f_age", 18, 80) + fld("retire", "pl_f_retire", 30, 85) + fld("inc", "pl_f_inc", 0, "", 1000)
+           + fld("exp", "pl_f_exp", 0, "", 1000) + fld("emi", "pl_f_emi", 0, "", 500) + fld("have", "pl_f_have", 0, "", 10000)
+           + fld("infl", "pl_f_infl", 0, 15, 0.5) + fld("step", "pl_f_step", 0, 50, 1)
+           + f'</div><div class="pl-card" style="margin-top:16px"><h3>{U["pl_pay_h"]}</h3><p id="payFirst" style="margin:0"></p></div>')
+    ef = (f'<div class="pl-two"><div class="pl-fields">'
+          f'<div><label for="efM">{U["pl_ef_months"]}</label><select id="efM" data-k="efM"><option>6</option><option>9</option><option>12</option><option>18</option></select></div>'
+          + fld("efCur", "pl_ef_cur", 0, "", 5000) + fld("efPct", "pl_ef_pct", 0, 100, 5)
+          + f'</div><div class="pl-card"><div id="efTxt"></div><div class="pl-bar"><i id="efBar"></i></div>'
+          f'<p class="cap" style="margin:0">{U["pl_ef_note"]}</p></div></div>')
+    plans = f'<p>{U["pl_plans_p"]}</p><div class="pl-tpls" id="tpls"></div>'
+    mix = (f'<div class="pl-fields" style="margin-bottom:14px">'
+           f'<div><label for="invOv">{U["pl_inv_ov"]}</label><input type="number" id="invOv" data-k="invOv" min="0" step="1000" placeholder="{U["pl_auto"]}"></div>'
+           f'<div><label for="pe">{U["pl_pe"]}</label><input type="number" id="pe" data-k="pe" min="5" max="60" step="0.1" placeholder="22"></div></div>'
+           f'<div class="pl-split" id="split"></div><div class="table-wrap"><table class="pl-t" id="mixT"></table></div>'
+           f'<p id="mixNote" style="margin-top:10px"></p><p id="peNote" class="cap"></p>')
+    pf = "".join(f'<div><b id="{i}">—</b><span>{U[k]}</span></div>' for i, k in
+                 [("pCorp", "pl_pf_corp"), ("pReal", "pl_pf_real"), ("pIn", "pl_pf_in"), ("pDbl", "pl_pf_dbl"), ("pSwp", "pl_pf_swp")])
+    future = (f'<div class="pl-lg"><span><i style="background:#34475b"></i>{U["pl_lg_corp"]}</span><span><i style="background:#e0a800"></i>{U["pl_lg_real"]}</span>'
+              f'<span><i style="background:#c9d0d8"></i>{U["pl_lg_in"]}</span></div>'
+              f'<svg id="plSvg" class="pl-svg" role="img" aria-label="{U["pl_s_future"]}"></svg><div class="pl-pf">{pf}</div>'
+              f'<p class="cap" style="margin-top:10px">{U["pl_proj_note"]}</p>')
+    goals = (f'<p>{U["pl_goals_p"]}</p><div class="table-wrap"><table class="pl-t" id="gT"></table></div>'
+             f'<button type="button" class="btn btn-outline" id="addG" style="margin-top:12px">{U["pl_add_goal"]}</button><p id="goalNote" style="margin-top:12px"></p>')
+    nw = (f'<p>{U["pl_nw_p"]}</p><div class="pl-two">'
+          f'<div><h3>{U["pl_assets"]}</h3><div class="table-wrap"><table class="pl-t" id="aT"></table></div><button type="button" class="btn btn-outline" id="addA" style="margin-top:10px">{U["pl_add_asset"]}</button></div>'
+          f'<div><h3>{U["pl_liabs"]}</h3><div class="table-wrap"><table class="pl-t" id="lT"></table></div><button type="button" class="btn btn-outline" id="addL" style="margin-top:10px">{U["pl_add_loan"]}</button></div></div>')
+    check = (f'<ul class="pl-chk" id="chk"></ul><p class="cap" style="margin-top:14px">{U["pl_saved"]}</p>'
+             f'<button type="button" class="btn btn-outline" id="reset">{U["pl_reset"]}</button>')
+    kpi = "".join(f'<div class="pl-kpi"><b id="{i}">—</b><span{" id=kCorpL" if i == "kCorp" else ""}>{U[k]}</span></div>'
+                  for i, k in [("kSur", "pl_k_sur"), ("kRate", "pl_k_rate"), ("kInv", "pl_k_inv"), ("kCorp", "pl_k_corp")])
+    body = f"""
+<header class="pl-hero"><div class="wrap">
+  <div class="eyebrow">{U["pl_eyebrow"]}</div>
+  <h1 id="hTitle">{U["pl_title"]}</h1>
+  <p id="hSub">{U["pl_sub"]}</p>
+  <div class="pl-kpis">{kpi}</div>
+</div></header>
+<nav class="pl-sub" aria-label="{U["pl_title"]}"><div class="wrap">{subnav}</div></nav>
+<main class="planner">
+{sec("you", U["pl_s_you"], you)}
+{sec("ef", U["pl_s_ef"], ef, "efH")}
+{sec("plans", U["pl_plans_h"], plans)}
+{sec("mix", U["pl_s_mix"], mix, "mixH")}
+{sec("future", U["pl_s_future"], future, "futH")}
+{sec("goals", U["pl_s_goals"], goals, "goalH")}
+{sec("nw", U["pl_s_nw"], nw, "nwH")}
+{sec("check", U["pl_s_check"], check)}
+</main>"""
+    root = "../" * (1 + lg.folder.count("/"))
+    js = i18n_script(lg) + f'<script src="{root}assets/planner.js"></script>\n'
+    return page(lg, "tools/planner.html", f"{U['pl_title']} · {SITE}", U["pl_desc"], body, "planner", js)
+
+
 def main():
     langs = [Lang(c, f) for c, f in LANGS]
     slugs = [x["slug"] for x in langs[0].L]
@@ -372,7 +443,8 @@ def main():
         (out / "tools" / "index.html").write_text(build_tools(lg), encoding="utf-8")
         (out / "tools" / "ipo.html").write_text(build_ipo(lg), encoding="utf-8")
         (out / "tools" / "mf.html").write_text(build_mf(lg), encoding="utf-8")
-        print(f"{lg.code}: home, course, {len(lg.L)} lessons, tools, IPO check, MF calculators")
+        (out / "tools" / "planner.html").write_text(build_planner(lg), encoding="utf-8")
+        print(f"{lg.code}: home, course, {len(lg.L)} lessons, tools, IPO check, MF calculators, planner")
 
 
 if __name__ == "__main__":

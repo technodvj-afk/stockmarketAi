@@ -1,27 +1,31 @@
-# StockMarket AI · Learn
+# StockMarket AI
 
-A free, beginner-friendly stock market course, published with GitHub Pages:
-**https://technodvj-afk.github.io/stockmarketAi/**
+A free, beginner-friendly stock market course in **English, हिंदी and ગુજરાતી**, with tools.
+Live: https://technodvj-afk.github.io/stockmarketAi/
 
-## What's inside
-- **15 lessons** in four parts: market basics, mindset & charts, price action, and a complete 4-condition strategy
-- Clean SVG diagrams, key takeaways and a self-check quiz in every lesson
-- Progress tracking (saved in your browser)
-- **Tools:** an AI trend-insight demo (simulated prices) and a position-size calculator
+- **Course:** 22 lessons in 6 parts: market basics, mindset & charts, price action, the strategy, IPOs, mutual funds.
+- **Tools:** AI trend insight demo (simulated prices) and a position-size calculator.
+- **IPO Check:** GMP, retail size, allotment chance and a long-term RHP checklist.
+- **MF calculators:** SIP, lump sum, Rule of 72, real return, SWP, goal SIP, asset allocation, emergency fund, Nifty P/E.
+
+Educational only, not investment advice.
 
 ## Editing
-Lesson content and diagrams live in `build.py`. After editing, rebuild the pages:
 
-```bash
+The HTML pages are generated. Do not edit them by hand.
+
+| File | What it holds |
+|---|---|
+| `content/en.py`, `content/hi.py`, `content/gu.py` | All text for each language: lessons, UI strings, JS strings, diagram labels |
+| `sitekit.py` | Shared helpers and SVG diagrams |
+| `build.py` | Page templates; writes English at `/`, Hindi at `/hi/`, Gujarati at `/gu/` |
+| `assets/` | CSS and JavaScript (`site.js`, `analyzer.js`, `calculator.js`, `ipo.js`, `mf.js`) |
+
+All three content files must have the same lesson slugs and the same keys; `build.py` checks this.
+
+```
 python3 build.py
+git add -A && git commit -m "Update lessons" && git push
 ```
 
-Then commit and push; GitHub Pages updates within a minute.
-
-| Path | What it is |
-|---|---|
-| `build.py` | Lesson content, diagrams and page templates |
-| `index.html`, `learn/`, `tools/` | Generated pages (do not edit by hand) |
-| `assets/` | Stylesheet and scripts |
-
-> For education only. Not investment advice.
+GitHub Pages updates the live site about a minute after the push.

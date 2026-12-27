@@ -8,20 +8,23 @@
 <meta property="og:title" content="Tools · StockMarket AI">
 <meta property="og:description" content="AI trend insight demo and a position-size calculator for traders.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1f3a'/%3E%3Cpolyline points='4 16 9 11 13 14 20 7' fill='none' stroke='%234ade80' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="en" href="../tools/index.html"><link rel="alternate" hreflang="hi" href="../hi/tools/index.html"><link rel="alternate" hreflang="gu" href="../gu/tools/index.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1f3a'/%3E%3Cpolyline points='4 16 9 11 13 14 20 7' fill='none' stroke='%23ffd84a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
 <header class="topbar"><div class="wrap">
-  <a class="brand" href="../index.html"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></span>StockMarket <span class="ai">AI</span></a>
-  <nav class="nav"><a href="../index.html">Home</a><a href="../learn/index.html">Course</a><a href="../tools/index.html" class="active">Tools</a><a class="cta" href="../learn/01-what-is-the-stock-market.html">Start learning</a></nav>
+  <a class="brand" href="../index.html"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd84a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></span>StockMarket <span class="ai">AI</span></a>
+  <nav class="nav"><a href="../learn/index.html">Course</a><a href="../tools/index.html" class="active">Tools</a><a href="../tools/ipo.html">IPO Check</a><a href="../tools/mf.html">MF Calculators</a>
+    <span class="lang-switch" aria-label="Language"><a href="../tools/index.html" hreflang="en" lang="en" class=on>EN</a><a href="../hi/tools/index.html" hreflang="hi" lang="hi">हिंदी</a><a href="../gu/tools/index.html" hreflang="gu" lang="gu">ગુજરાતી</a></span>
+    <a class="cta" href="../learn/01-what-is-the-stock-market.html">Start learning</a></nav>
 </div></header>
 
 <section class="block"><div class="wrap">
   <div class="section-head"><div class="eyebrow">Tools</div><h2>Practice tools</h2>
-  <p>Two small tools to go with the course. Both run entirely in your browser.</p></div>
+  <p>Small tools to go with the course. They all run entirely in your browser.</p></div>
   <div class="tool-grid">
 
   <div>
@@ -40,7 +43,7 @@
 
   <div id="calculator">
     <h3 style="margin-bottom:6px">🧮 Position-size calculator</h3>
-    <p style="color:#64748b;margin-bottom:14px">Enter your capital, the % you are willing to risk, and the entry and stop-loss from your signal candle (Lesson 12). It tells you how many shares to buy and where your 1 : 2 target is.</p>
+    <p style="color:#64748b;margin-bottom:14px">Enter your capital, the % you are willing to risk, and the entry and stop-loss from your signal candle (Lesson 12). It tells you how many shares to trade and where your target is.</p>
     <div class="calc">
       <div>
         <label for="c-side">Trade direction</label>
@@ -62,12 +65,13 @@
 
   </div>
 </div></section>
-<script src="../assets/analyzer.js"></script>
-<script src="../assets/calculator.js"></script>
 <footer class="site"><div class="wrap">
   <div><b style="color:#0f172a">StockMarket AI</b><br>Free stock market lessons for beginners.</div>
   <p class="disc">For education only. Nothing on this site is investment advice or a recommendation to buy or sell any security. Trading involves risk of loss. Consult a SEBI-registered adviser before investing.</p>
 </div></footer>
+<script>window.I18N = {"analyzing": "🤖 Analyzing {s}…", "view": "AI view on {s}:", "conf": "{c}% confidence", "Bullish": "Bullish", "Bearish": "Bearish", "Neutral": "Neutral", "days": "{s} · 60 days", "up_ma": "Short-term average ({a}) is above the long-term average ({b}): uptrend.", "dn_ma": "Short-term average ({a}) is below the long-term average ({b}): downtrend.", "rsi_hi": "RSI is {r}: looks overbought, a pull-back is possible.", "rsi_lo": "RSI is {r}: looks oversold, a bounce is possible.", "rsi_mid": "RSI is {r}: neither overbought nor oversold.", "mom_up": "Strong momentum: +{m}% over 20 days.", "mom_dn": "Weak momentum: {m}% over 20 days.", "mom_flat": "Flat momentum: {m}% over 20 days.", "vol": "Annualised volatility is {v}%: {k}.", "vol_hi": "high risk", "vol_mid": "moderate risk", "vol_lo": "low risk", "c_err": "Enter positive numbers in every field.", "c_err_long": "For a long trade the stop-loss must be below the entry.", "c_err_short": "For a short trade the stop-loss must be above the entry.", "c_max": "Max risk allowed", "c_ps": "Risk per share", "c_qty_l": "Shares to buy", "c_qty_s": "Shares to sell", "c_val": "Position value", "c_loss": "Loss if stop-loss hits", "c_tgt": "Target price (1 : {rr})", "c_prof": "Profit if target hits", "c_cap": "Quantity limited by your capital (no leverage assumed).", "c_ex": "Excludes brokerage, taxes and slippage.", "i_err": "Enter the issue price, GMP and issue size.", "v_avoid": "AVOID", "v_apply": "APPLY", "v_strong": "APPLY (strong)", "v_avoid_p": "GMP is below 15%. The listing gain is too small for the risk. Skip this IPO.", "v_apply_p": "GMP is 15–30%. Apply with 2–4 accounts (1 lot each).", "v_strong_p": "GMP is 30% or more. Apply with up to 4 accounts (1 lot each).", "gmp_pct": "GMP", "exp_list": "Expected listing price", "exp_range": "Possible range (±15%)", "r_size": "Retail portion", "r_lots": "Retail lots (approx. winners)", "r_band": "Retail size rating", "low": "Low", "med": "Medium", "high": "High", "acc_use": "Accounts to use", "ch_h": "Allotment chance", "ch_1": "With 1 account", "ch_n": "With {n} accounts", "ch_need": "Enter the retail subscription (on the last day) to estimate the chance.", "lt_h": "Long-term score", "lt_strong": "Strong fundamentals", "lt_mixed": "Mixed: read the RHP carefully", "lt_weak": "Weak: better for listing gain only, or skip", "lt_none": "Tick the checklist after reading the RHP (Sections IV, V and VI).", "n_hni": "Issue size is ₹2,000 crore or more: the HNI quota is also large, so HNIs can consider applying.", "n_sme": "SME IPO: bigger minimum investment, higher risk and lower liquidity.", "n_loss": "Loss-making company: only 10% for retail, and the risk is higher.", "n_small": "Retail portion is below ₹300 crore, so there are few lots and the allotment chance is low.", "n_gmp": "GMP is an unofficial grey-market estimate, not a guarantee. Listings can differ by 15% or more.", "n_pan": "1 PAN = 1 application. Apply for only 1 lot per PAN: retail winners get 1 lot either way.", "notes": "Points to note", "cr": "₹{v} cr", "cr_s": "Cr", "l_s": "L", "invested": "Invested {a} · Gain {g}", "times": "{x}× your money · Gain {g}", "years": "{y} years", "exact": "Exact: {y} years", "pa": "{x}% a year", "lose": "Your money loses buying power", "simple": "Simple estimate: {x}%", "no_wd": "No withdrawal", "forever": "Lasts forever", "covers": "Monthly return {a} covers the withdrawal", "yrs_m": "{y} yrs {m} months", "hundred": "100+ years", "total_wd": "Total withdrawn about {a}", "equity": "Equity", "gold": "Gold & silver", "bonds": "Bonds", "months": "Months", "fund_need": "Fund needed", "n_months": "{m} months", "pe_vc": "Very cheap", "pe_vc_a": "Invest more, consider a lump sum", "pe_c": "Cheap", "pe_c_a": "Invest more", "pe_f": "Fair", "pe_f_a": "Continue normal SIPs", "pe_o": "Overvalued", "pe_o_a": "Reduce SIPs, keep money in bonds"};</script>
+<script src="../assets/analyzer.js"></script>
+<script src="../assets/calculator.js"></script>
 <script src="../assets/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>टूल्स · StockMarket AI</title>
+<meta name="description" content="AI ट्रेंड इनसाइट डेमो और ट्रेडर्स के लिए पोज़ीशन-साइज़ कैलकुलेटर।">
+<meta property="og:title" content="टूल्स · StockMarket AI">
+<meta property="og:description" content="AI ट्रेंड इनसाइट डेमो और ट्रेडर्स के लिए पोज़ीशन-साइज़ कैलकुलेटर।">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="../../tools/index.html"><link rel="alternate" hreflang="hi" href="../../hi/tools/index.html"><link rel="alternate" hreflang="gu" href="../../gu/tools/index.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1f3a'/%3E%3Cpolyline points='4 16 9 11 13 14 20 7' fill='none' stroke='%23ffd84a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd84a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></span>StockMarket <span class="ai">AI</span></a>
+  <nav class="nav"><a href="../learn/index.html">कोर्स</a><a href="../tools/index.html" class="active">टूल्स</a><a href="../tools/ipo.html">IPO चेक</a><a href="../tools/mf.html">MF कैलकुलेटर</a>
+    <span class="lang-switch" aria-label="Language"><a href="../../tools/index.html" hreflang="en" lang="en">EN</a><a href="../../hi/tools/index.html" hreflang="hi" lang="hi" class=on>हिंदी</a><a href="../../gu/tools/index.html" hreflang="gu" lang="gu">ગુજરાતી</a></span>
+    <a class="cta" href="../learn/01-what-is-the-stock-market.html">सीखना शुरू करें</a></nav>
+</div></header>
+
+<section class="block"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">टूल्स</div><h2>अभ्यास के टूल</h2>
+  <p>कोर्स के साथ इस्तेमाल के लिए छोटे टूल। सब आपके ब्राउज़र में ही चलते हैं।</p></div>
+  <div class="tool-grid">
+
+  <div>
+    <h3 style="margin-bottom:6px">🤖 AI ट्रेंड इनसाइट <span class="pill" style="font-size:.75rem">डेमो · नकली (सिम्युलेटेड) प्राइस</span></h3>
+    <p style="color:#64748b;margin-bottom:14px">कोई शेयर चुनें और इनसाइट माँगें। यह मूविंग एवरेज, RSI, मोमेंटम और वोलैटिलिटी पढ़कर बुलिश, बेयरिश या न्यूट्रल राय देता है।</p>
+    <div class="terminal">
+      <div class="pane"><h3>वॉचलिस्ट</h3><div id="watchlist"></div></div>
+      <div class="pane">
+        <div class="row"><h3 id="chart-title">Chart</h3><span id="chart-price"></span></div>
+        <canvas id="chart" width="800" height="300"></canvas>
+        <button id="analyze">🤖 AI से इनसाइट माँगें</button>
+        <div id="insight" class="insight hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="calculator">
+    <h3 style="margin-bottom:6px">🧮 पोज़ीशन-साइज़ कैलकुलेटर</h3>
+    <p style="color:#64748b;margin-bottom:14px">अपनी पूँजी, आप कितने % का रिस्क लेना चाहते हैं, और सिग्नल कैंडल से एंट्री व स्टॉप-लॉस डालें (पाठ 12)। यह बताएगा कि कितने शेयर ट्रेड करें और टारगेट कहाँ है।</p>
+    <div class="calc">
+      <div>
+        <label for="c-side">ट्रेड की दिशा</label>
+        <select id="c-side"><option value="long">लॉन्ग (खरीदें)</option><option value="short">शॉर्ट (बेचें)</option></select>
+        <div class="two">
+          <div><label for="c-cap">पूँजी (₹)</label><input id="c-cap" type="number" value="100000" min="0"></div>
+          <div><label for="c-risk">हर ट्रेड पर रिस्क (%)</label><input id="c-risk" type="number" value="2" step="0.1" min="0"></div>
+        </div>
+        <div class="two">
+          <div><label for="c-entry">एंट्री प्राइस (₹)</label><input id="c-entry" type="number" value="250.05" step="0.05"></div>
+          <div><label for="c-stop">स्टॉप-लॉस (₹)</label><input id="c-stop" type="number" value="243.95" step="0.05"></div>
+        </div>
+        <label for="c-rr">रिवॉर्ड : रिस्क</label>
+        <select id="c-rr"><option value="2">1 : 2 (कोर्स डिफ़ॉल्ट)</option><option value="1.5">1 : 1.5</option><option value="3">1 : 3</option></select>
+      </div>
+      <div class="result" id="c-out"></div>
+    </div>
+  </div>
+
+  </div>
+</div></section>
+<footer class="site"><div class="wrap">
+  <div><b style="color:#0f172a">StockMarket AI</b><br>शुरुआती लोगों के लिए मुफ़्त शेयर बाज़ार पाठ।</div>
+  <p class="disc">केवल शिक्षा के लिए। इस साइट पर कुछ भी निवेश सलाह या किसी शेयर को खरीदने-बेचने की सिफ़ारिश नहीं है। ट्रेडिंग में नुकसान का जोखिम है। निवेश से पहले SEBI-पंजीकृत सलाहकार से सलाह लें।</p>
+</div></footer>
+<script>window.I18N = {"analyzing": "🤖 {s} का विश्लेषण हो रहा है…", "view": "{s} पर AI की राय:", "conf": "{c}% भरोसा", "Bullish": "बुलिश", "Bearish": "बेयरिश", "Neutral": "न्यूट्रल", "days": "{s} · 60 दिन", "up_ma": "शॉर्ट-टर्म एवरेज ({a}) लॉन्ग-टर्म एवरेज ({b}) से ऊपर है: अपट्रेंड।", "dn_ma": "शॉर्ट-टर्म एवरेज ({a}) लॉन्ग-टर्म एवरेज ({b}) से नीचे है: डाउनट्रेंड।", "rsi_hi": "RSI {r} है: ओवरबॉट लगता है, गिरावट आ सकती है।", "rsi_lo": "RSI {r} है: ओवरसोल्ड लगता है, उछाल आ सकता है।", "rsi_mid": "RSI {r} है: न ओवरबॉट, न ओवरसोल्ड।", "mom_up": "मज़बूत मोमेंटम: 20 दिनों में +{m}%।", "mom_dn": "कमज़ोर मोमेंटम: 20 दिनों में {m}%।", "mom_flat": "सपाट मोमेंटम: 20 दिनों में {m}%।", "vol": "सालाना वोलैटिलिटी {v}% है: {k}।", "vol_hi": "ज़्यादा रिस्क", "vol_mid": "मध्यम रिस्क", "vol_lo": "कम रिस्क", "c_err": "हर खाने में पॉज़िटिव संख्या डालें।", "c_err_long": "लॉन्ग ट्रेड में स्टॉप-लॉस एंट्री से नीचे होना चाहिए।", "c_err_short": "शॉर्ट ट्रेड में स्टॉप-लॉस एंट्री से ऊपर होना चाहिए।", "c_max": "अधिकतम रिस्क", "c_ps": "प्रति शेयर रिस्क", "c_qty_l": "खरीदने के शेयर", "c_qty_s": "बेचने के शेयर", "c_val": "पोज़ीशन की कीमत", "c_loss": "स्टॉप-लॉस लगने पर नुकसान", "c_tgt": "टारगेट प्राइस (1 : {rr})", "c_prof": "टारगेट लगने पर मुनाफ़ा", "c_cap": "मात्रा आपकी पूँजी से सीमित है (कोई लीवरेज नहीं माना गया)।", "c_ex": "ब्रोकरेज, टैक्स और स्लिपेज शामिल नहीं।", "i_err": "इश्यू प्राइस, GMP और इश्यू साइज़ डालें।", "v_avoid": "न करें (AVOID)", "v_apply": "अप्लाई करें", "v_strong": "अप्लाई करें (मज़बूत)", "v_avoid_p": "GMP 15% से कम है। रिस्क के मुक़ाबले लिस्टिंग गेन बहुत कम है। यह IPO छोड़ दें।", "v_apply_p": "GMP 15–30% है। 2–4 अकाउंट से अप्लाई करें (हर एक में 1 लॉट)।", "v_strong_p": "GMP 30% या ज़्यादा है। 4 अकाउंट तक से अप्लाई करें (हर एक में 1 लॉट)।", "gmp_pct": "GMP", "exp_list": "अनुमानित लिस्टिंग प्राइस", "exp_range": "संभावित दायरा (±15%)", "r_size": "रिटेल हिस्सा", "r_lots": "रिटेल लॉट (लगभग विजेता)", "r_band": "रिटेल साइज़ रेटिंग", "low": "कम", "med": "मध्यम", "high": "ज़्यादा", "acc_use": "इस्तेमाल करने के अकाउंट", "ch_h": "अलॉटमेंट का चांस", "ch_1": "1 अकाउंट से", "ch_n": "{n} अकाउंट से", "ch_need": "चांस का अनुमान लगाने के लिए (आख़िरी दिन का) रिटेल सब्सक्रिप्शन डालें।", "lt_h": "लंबी अवधि का स्कोर", "lt_strong": "मज़बूत फ़ंडामेंटल", "lt_mixed": "मिला-जुला: RHP ध्यान से पढ़ें", "lt_weak": "कमज़ोर: सिर्फ़ लिस्टिंग गेन के लिए, या छोड़ दें", "lt_none": "RHP (सेक्शन IV, V और VI) पढ़ने के बाद चेकलिस्ट पर टिक करें।", "n_hni": "इश्यू साइज़ ₹2,000 करोड़ या ज़्यादा है: HNI कोटा भी बड़ा है, इसलिए HNI भी अप्लाई करने पर विचार कर सकते हैं।", "n_sme": "SME IPO: न्यूनतम निवेश ज़्यादा, रिस्क ज़्यादा और लिक्विडिटी कम।", "n_loss": "घाटे वाली कंपनी: रिटेल को सिर्फ़ 10%, और रिस्क ज़्यादा।", "n_small": "रिटेल हिस्सा ₹300 करोड़ से कम है, इसलिए लॉट कम हैं और अलॉटमेंट का चांस कम है।", "n_gmp": "GMP एक अनौपचारिक ग्रे-मार्केट अनुमान है, गारंटी नहीं। लिस्टिंग 15% या ज़्यादा अलग हो सकती है।", "n_pan": "1 PAN = 1 आवेदन। हर PAN से सिर्फ़ 1 लॉट भरें: रिटेल विजेता को वैसे भी 1 लॉट ही मिलता है।", "notes": "ध्यान देने की बातें", "cr": "₹{v} करोड़", "cr_s": "करोड़", "l_s": "लाख", "invested": "लगाया {a} · कमाई {g}", "times": "आपका पैसा {x}× · कमाई {g}", "years": "{y} साल", "exact": "सटीक: {y} साल", "pa": "{x}% सालाना", "lose": "आपके पैसे की ख़रीदने की ताक़त घट रही है", "simple": "सरल अनुमान: {x}%", "no_wd": "कोई निकासी नहीं", "forever": "हमेशा चलेगा", "covers": "मासिक रिटर्न {a} निकासी को पूरा करता है", "yrs_m": "{y} साल {m} महीने", "hundred": "100+ साल", "total_wd": "कुल निकासी लगभग {a}", "equity": "इक्विटी", "gold": "सोना और चाँदी", "bonds": "बॉन्ड", "months": "महीने", "fund_need": "ज़रूरी फ़ंड", "n_months": "{m} महीने", "pe_vc": "बहुत सस्ता", "pe_vc_a": "ज़्यादा निवेश करें, लंपसम पर विचार करें", "pe_c": "सस्ता", "pe_c_a": "ज़्यादा निवेश करें", "pe_f": "ठीक-ठाक", "pe_f_a": "सामान्य SIP जारी रखें", "pe_o": "महँगा", "pe_o_a": "SIP घटाएँ, पैसा बॉन्ड में रखें"};</script>
+<script src="../../assets/analyzer.js"></script>
+<script src="../../assets/calculator.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

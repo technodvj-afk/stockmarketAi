@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPO ચેક · StockMarket AI</title>
+<meta name="description" content="કોઈ IPOને સરળ નિયમો પર ચકાસો: GMP, રિટેલ સાઇઝ, એલોટમેન્ટ ચાન્સ અને લાંબા ગાળાની ચેકલિસ્ટ.">
+<meta property="og:title" content="IPO ચેક · StockMarket AI">
+<meta property="og:description" content="કોઈ IPOને સરળ નિયમો પર ચકાસો: GMP, રિટેલ સાઇઝ, એલોટમેન્ટ ચાન્સ અને લાંબા ગાળાની ચેકલિસ્ટ.">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="../../tools/ipo.html"><link rel="alternate" hreflang="hi" href="../../hi/tools/ipo.html"><link rel="alternate" hreflang="gu" href="../../gu/tools/ipo.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1f3a'/%3E%3Cpolyline points='4 16 9 11 13 14 20 7' fill='none' stroke='%23ffd84a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd84a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></span>StockMarket <span class="ai">AI</span></a>
+  <nav class="nav"><a href="../learn/index.html">કોર્સ</a><a href="../tools/index.html">ટૂલ્સ</a><a href="../tools/ipo.html" class="active">IPO ચેક</a><a href="../tools/mf.html">MF કેલ્ક્યુલેટર</a>
+    <span class="lang-switch" aria-label="Language"><a href="../../tools/ipo.html" hreflang="en" lang="en">EN</a><a href="../../hi/tools/ipo.html" hreflang="hi" lang="hi">हिंदी</a><a href="../../gu/tools/ipo.html" hreflang="gu" lang="gu" class=on>ગુજરાતી</a></span>
+    <a class="cta" href="../learn/01-what-is-the-stock-market.html">શીખવાનું શરૂ કરો</a></nav>
+</div></header>
+
+<section class="block"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">IPO ચેક</div><h2>શું મારે આ IPOમાં અરજી કરવી જોઈએ?</h2>
+  <p>ઇશ્યૂના છેલ્લા દિવસે RHP અને કોઈ GMP સ્રોત પરથી IPOની માહિતી ભરો. આ ચેક પાઠ 18ના નિયમો અને પાઠ 19ની RHP ચેકલિસ્ટ લાગુ કરે છે.</p></div>
+  <div class="calc ipo">
+    <div>
+      <h3>1 · ઇશ્યૂની માહિતી</h3>
+      <p class="hint">ઉદાહરણના આંકડા ભરેલા છે. તેને સાચા IPOના આંકડાથી બદલો.</p>
+      <label for="i-name">IPOનું નામ (વૈકલ્પિક)</label><input id="i-name" type="text" placeholder="ABC Ltd">
+      <div class="two">
+        <div><label for="i-type">બોર્ડ</label><select id="i-type"><option value="main">મેઇનબોર્ડ (NSE / BSE)</option><option value="sme">SME</option></select></div>
+        <div><label for="i-profit">કંપનીની સ્થિતિ</label><select id="i-profit"><option value="35">નફામાં (રિટેલ 35%)</option><option value="10">ખોટમાં (રિટેલ 10%)</option></select></div>
+      </div>
+      <div class="two">
+        <div><label for="i-price">ઇશ્યૂ પ્રાઇસ, ઉપલો બેન્ડ (₹)</label><input id="i-price" type="number" value="100" min="0"></div>
+        <div><label for="i-gmp">GMP (₹ પ્રતિ શેર)</label><input id="i-gmp" type="number" value="22"></div>
+      </div>
+      <div class="two">
+        <div><label for="i-size">ઇશ્યૂ સાઇઝ (₹ કરોડ)</label><input id="i-size" type="number" value="1000" min="0"></div>
+        <div><label for="i-retail">રિટેલ ક્વોટા (%)</label><input id="i-retail" type="number" value="35" min="0" max="100"></div>
+      </div>
+      <div class="two">
+        <div><label for="i-lot">1 લોટની કિંમત (₹)</label><input id="i-lot" type="number" value="15000" min="0"></div>
+        <div><label for="i-sub">રિટેલ સબ્સ્ક્રિપ્શન (× ગણું, વૈકલ્પિક)</label><input id="i-sub" type="number" value="40" min="0" step="0.1"></div>
+      </div>
+      <label for="i-acc">કુટુંબના કેટલા PAN થી અરજી કરી શકો</label><input id="i-acc" type="number" value="4" min="1" max="20">
+      <h3 style="margin-top:22px">2 · લાંબા ગાળાની ચેકલિસ્ટ (RHP પરથી, વૈકલ્પિક)</h3>
+      <div class="checks"><label class="check"><input type="checkbox" class="lt" value="0"> રેવન્યૂ દર વર્ષે 15%+ વધે છે</label><label class="check"><input type="checkbox" class="lt" value="1"> નેટ પ્રોફિટ (PAT) દર વર્ષે વધે છે</label><label class="check"><input type="checkbox" class="lt" value="2"> ROE કે ROCE 15% થી વધુ</label><label class="check"><input type="checkbox" class="lt" value="3"> ડેટ / ઇક્વિટી 0.5 થી ઓછું</label><label class="check"><input type="checkbox" class="lt" value="4"> ઓપરેટિંગ કેશ ફ્લો પોઝિટિવ</label><label class="check"><input type="checkbox" class="lt" value="5"> ફ્રેશ ઇશ્યૂ, OFS કરતાં મોટો</label><label class="check"><input type="checkbox" class="lt" value="6"> IPO પછી પ્રમોટર હોલ્ડિંગ 50%+</label><label class="check"><input type="checkbox" class="lt" value="7"> કંપની કે પ્રમોટર પર કોઈ મોટો કાનૂની કેસ નહીં</label></div>
+    </div>
+    <div class="result" id="i-out"></div>
+  </div>
+</div></section>
+<footer class="site"><div class="wrap">
+  <div><b style="color:#0f172a">StockMarket AI</b><br>શરૂઆત કરનારાઓ માટે મફત શેરબજાર પાઠ.</div>
+  <p class="disc">ફક્ત શિક્ષણ માટે. આ સાઇટ પરનું કંઈ પણ રોકાણ સલાહ કે કોઈ શેર ખરીદવા-વેચવાની ભલામણ નથી. ટ્રેડિંગમાં નુકસાનનું જોખમ છે. રોકાણ પહેલાં SEBI-નોંધાયેલ સલાહકારની સલાહ લો.</p>
+</div></footer>
+<script>window.I18N = {"analyzing": "🤖 {s}નું વિશ્લેષણ થાય છે…", "view": "{s} પર AIનો મત:", "conf": "{c}% ભરોસો", "Bullish": "બુલિશ", "Bearish": "બેરિશ", "Neutral": "ન્યૂટ્રલ", "days": "{s} · 60 દિવસ", "up_ma": "ટૂંકા ગાળાની એવરેજ ({a}) લાંબા ગાળાની એવરેજ ({b}) થી ઉપર છે: અપટ્રેન્ડ.", "dn_ma": "ટૂંકા ગાળાની એવરેજ ({a}) લાંબા ગાળાની એવરેજ ({b}) થી નીચે છે: ડાઉનટ્રેન્ડ.", "rsi_hi": "RSI {r} છે: ઓવરબોટ લાગે છે, ઘટાડો આવી શકે.", "rsi_lo": "RSI {r} છે: ઓવરસોલ્ડ લાગે છે, ઉછાળો આવી શકે.", "rsi_mid": "RSI {r} છે: ન ઓવરબોટ, ન ઓવરસોલ્ડ.", "mom_up": "મજબૂત મોમેન્ટમ: 20 દિવસમાં +{m}%.", "mom_dn": "નબળું મોમેન્ટમ: 20 દિવસમાં {m}%.", "mom_flat": "સપાટ મોમેન્ટમ: 20 દિવસમાં {m}%.", "vol": "વાર્ષિક વોલેટિલિટી {v}% છે: {k}.", "vol_hi": "વધુ રિસ્ક", "vol_mid": "મધ્યમ રિસ્ક", "vol_lo": "ઓછું રિસ્ક", "c_err": "દરેક ખાનામાં પોઝિટિવ આંકડો નાખો.", "c_err_long": "લોંગ ટ્રેડમાં સ્ટોપ-લોસ એન્ટ્રીથી નીચે હોવો જોઈએ.", "c_err_short": "શોર્ટ ટ્રેડમાં સ્ટોપ-લોસ એન્ટ્રીથી ઉપર હોવો જોઈએ.", "c_max": "મહત્તમ રિસ્ક", "c_ps": "પ્રતિ શેર રિસ્ક", "c_qty_l": "ખરીદવાના શેર", "c_qty_s": "વેચવાના શેર", "c_val": "પોઝિશનની કિંમત", "c_loss": "સ્ટોપ-લોસ લાગે તો નુકસાન", "c_tgt": "ટાર્ગેટ પ્રાઇસ (1 : {rr})", "c_prof": "ટાર્ગેટ લાગે તો નફો", "c_cap": "જથ્થો તમારી મૂડીથી મર્યાદિત છે (કોઈ લીવરેજ ધાર્યું નથી).", "c_ex": "બ્રોકરેજ, ટેક્સ અને સ્લિપેજ શામેલ નથી.", "i_err": "ઇશ્યૂ પ્રાઇસ, GMP અને ઇશ્યૂ સાઇઝ નાખો.", "v_avoid": "ન કરો (AVOID)", "v_apply": "અરજી કરો", "v_strong": "અરજી કરો (મજબૂત)", "v_avoid_p": "GMP 15% થી ઓછું છે. રિસ્કની સામે લિસ્ટિંગ ગેઇન બહુ ઓછો છે. આ IPO છોડી દો.", "v_apply_p": "GMP 15–30% છે. 2–4 એકાઉન્ટથી અરજી કરો (દરેકમાં 1 લોટ).", "v_strong_p": "GMP 30% કે વધુ છે. 4 એકાઉન્ટ સુધીથી અરજી કરો (દરેકમાં 1 લોટ).", "gmp_pct": "GMP", "exp_list": "અંદાજિત લિસ્ટિંગ પ્રાઇસ", "exp_range": "શક્ય રેન્જ (±15%)", "r_size": "રિટેલ ભાગ", "r_lots": "રિટેલ લોટ (લગભગ વિજેતા)", "r_band": "રિટેલ સાઇઝ રેટિંગ", "low": "ઓછો", "med": "મધ્યમ", "high": "વધુ", "acc_use": "વાપરવાના એકાઉન્ટ", "ch_h": "એલોટમેન્ટનો ચાન્સ", "ch_1": "1 એકાઉન્ટથી", "ch_n": "{n} એકાઉન્ટથી", "ch_need": "ચાન્સનો અંદાજ કાઢવા (છેલ્લા દિવસનું) રિટેલ સબ્સ્ક્રિપ્શન નાખો.", "lt_h": "લાંબા ગાળાનો સ્કોર", "lt_strong": "મજબૂત ફંડામેન્ટલ", "lt_mixed": "મિશ્ર: RHP ધ્યાનથી વાંચો", "lt_weak": "નબળું: ફક્ત લિસ્ટિંગ ગેઇન માટે, અથવા છોડી દો", "lt_none": "RHP (સેક્શન IV, V અને VI) વાંચ્યા પછી ચેકલિસ્ટમાં ટિક કરો.", "n_hni": "ઇશ્યૂ સાઇઝ ₹2,000 કરોડ કે વધુ છે: HNI ક્વોટા પણ મોટો છે, તેથી HNI પણ અરજીનો વિચાર કરી શકે.", "n_sme": "SME IPO: લઘુતમ રોકાણ વધુ, રિસ્ક વધુ અને લિક્વિડિટી ઓછી.", "n_loss": "ખોટવાળી કંપની: રિટેલને ફક્ત 10%, અને રિસ્ક વધુ.", "n_small": "રિટેલ ભાગ ₹300 કરોડથી ઓછો છે, તેથી લોટ ઓછા છે અને એલોટમેન્ટનો ચાન્સ ઓછો છે.", "n_gmp": "GMP અનૌપચારિક ગ્રે-માર્કેટ અંદાજ છે, ગેરંટી નથી. લિસ્ટિંગ 15% કે વધુ જુદું હોઈ શકે.", "n_pan": "1 PAN = 1 અરજી. દરેક PAN થી ફક્ત 1 લોટ ભરો: રિટેલ વિજેતાને આમ પણ 1 લોટ જ મળે છે.", "notes": "ધ્યાનમાં રાખવાની વાતો", "cr": "₹{v} કરોડ", "cr_s": "કરોડ", "l_s": "લાખ", "invested": "રોક્યા {a} · કમાણી {g}", "times": "તમારા પૈસા {x}× · કમાણી {g}", "years": "{y} વર્ષ", "exact": "ચોક્કસ: {y} વર્ષ", "pa": "{x}% વાર્ષિક", "lose": "તમારા પૈસાની ખરીદશક્તિ ઘટે છે", "simple": "સાદો અંદાજ: {x}%", "no_wd": "કોઈ ઉપાડ નહીં", "forever": "હંમેશાં ચાલશે", "covers": "માસિક રિટર્ન {a} ઉપાડને પૂરો કરે છે", "yrs_m": "{y} વર્ષ {m} મહિના", "hundred": "100+ વર્ષ", "total_wd": "કુલ ઉપાડ લગભગ {a}", "equity": "ઇક્વિટી", "gold": "સોનું અને ચાંદી", "bonds": "બોન્ડ", "months": "મહિના", "fund_need": "જરૂરી ફંડ", "n_months": "{m} મહિના", "pe_vc": "બહુ સસ્તું", "pe_vc_a": "વધુ રોકાણ કરો, લમ્પસમનો વિચાર કરો", "pe_c": "સસ્તું", "pe_c_a": "વધુ રોકાણ કરો", "pe_f": "વાજબી", "pe_f_a": "સામાન્ય SIP ચાલુ રાખો", "pe_o": "મોંઘું", "pe_o_a": "SIP ઘટાડો, પૈસા બોન્ડમાં રાખો"};</script>
+<script src="../../assets/ipo.js"></script>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

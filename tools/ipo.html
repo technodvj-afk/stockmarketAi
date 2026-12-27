@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPO Check · StockMarket AI</title>
+<meta name="description" content="Check an IPO against simple rules: GMP, retail size, allotment chance and a long-term checklist.">
+<meta property="og:title" content="IPO Check · StockMarket AI">
+<meta property="og:description" content="Check an IPO against simple rules: GMP, retail size, allotment chance and a long-term checklist.">
+<meta property="og:type" content="website">
+<link rel="alternate" hreflang="en" href="../tools/ipo.html"><link rel="alternate" hreflang="hi" href="../hi/tools/ipo.html"><link rel="alternate" hreflang="gu" href="../gu/tools/ipo.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1f3a'/%3E%3Cpolyline points='4 16 9 11 13 14 20 7' fill='none' stroke='%23ffd84a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffd84a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></span>StockMarket <span class="ai">AI</span></a>
+  <nav class="nav"><a href="../learn/index.html">Course</a><a href="../tools/index.html">Tools</a><a href="../tools/ipo.html" class="active">IPO Check</a><a href="../tools/mf.html">MF Calculators</a>
+    <span class="lang-switch" aria-label="Language"><a href="../tools/ipo.html" hreflang="en" lang="en" class=on>EN</a><a href="../hi/tools/ipo.html" hreflang="hi" lang="hi">हिंदी</a><a href="../gu/tools/ipo.html" hreflang="gu" lang="gu">ગુજરાતી</a></span>
+    <a class="cta" href="../learn/01-what-is-the-stock-market.html">Start learning</a></nav>
+</div></header>
+
+<section class="block"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">IPO Check</div><h2>Should I apply for this IPO?</h2>
+  <p>Fill in the IPO details from the RHP and a GMP source on the last day of the issue. The check applies the rules from Lesson 18 and the RHP checklist from Lesson 19.</p></div>
+  <div class="calc ipo">
+    <div>
+      <h3>1 · Issue details</h3>
+      <p class="hint">Example values are filled in. Replace them with the real IPO's numbers.</p>
+      <label for="i-name">IPO name (optional)</label><input id="i-name" type="text" placeholder="ABC Ltd">
+      <div class="two">
+        <div><label for="i-type">Board</label><select id="i-type"><option value="main">Mainboard (NSE / BSE)</option><option value="sme">SME</option></select></div>
+        <div><label for="i-profit">Company status</label><select id="i-profit"><option value="35">Profit-making (retail 35%)</option><option value="10">Loss-making (retail 10%)</option></select></div>
+      </div>
+      <div class="two">
+        <div><label for="i-price">Issue price, upper band (₹)</label><input id="i-price" type="number" value="100" min="0"></div>
+        <div><label for="i-gmp">GMP (₹ per share)</label><input id="i-gmp" type="number" value="22"></div>
+      </div>
+      <div class="two">
+        <div><label for="i-size">Issue size (₹ crore)</label><input id="i-size" type="number" value="1000" min="0"></div>
+        <div><label for="i-retail">Retail quota (%)</label><input id="i-retail" type="number" value="35" min="0" max="100"></div>
+      </div>
+      <div class="two">
+        <div><label for="i-lot">Value of 1 lot (₹)</label><input id="i-lot" type="number" value="15000" min="0"></div>
+        <div><label for="i-sub">Retail subscription (× times, optional)</label><input id="i-sub" type="number" value="40" min="0" step="0.1"></div>
+      </div>
+      <label for="i-acc">Family PANs you can apply with</label><input id="i-acc" type="number" value="4" min="1" max="20">
+      <h3 style="margin-top:22px">2 · Long-term checklist (from the RHP, optional)</h3>
+      <div class="checks"><label class="check"><input type="checkbox" class="lt" value="0"> Revenue growing 15%+ a year</label><label class="check"><input type="checkbox" class="lt" value="1"> Net profit (PAT) rising every year</label><label class="check"><input type="checkbox" class="lt" value="2"> ROE or ROCE above 15%</label><label class="check"><input type="checkbox" class="lt" value="3"> Debt / equity below 0.5</label><label class="check"><input type="checkbox" class="lt" value="4"> Operating cash flow positive</label><label class="check"><input type="checkbox" class="lt" value="5"> Fresh issue larger than OFS</label><label class="check"><input type="checkbox" class="lt" value="6"> Promoter holding 50%+ after the IPO</label><label class="check"><input type="checkbox" class="lt" value="7"> No major legal cases against company or promoters</label></div>
+    </div>
+    <div class="result" id="i-out"></div>
+  </div>
+</div></section>
+<footer class="site"><div class="wrap">
+  <div><b style="color:#0f172a">StockMarket AI</b><br>Free stock market lessons for beginners.</div>
+  <p class="disc">For education only. Nothing on this site is investment advice or a recommendation to buy or sell any security. Trading involves risk of loss. Consult a SEBI-registered adviser before investing.</p>
+</div></footer>
+<script>window.I18N = {"analyzing": "🤖 Analyzing {s}…", "view": "AI view on {s}:", "conf": "{c}% confidence", "Bullish": "Bullish", "Bearish": "Bearish", "Neutral": "Neutral", "days": "{s} · 60 days", "up_ma": "Short-term average ({a}) is above the long-term average ({b}): uptrend.", "dn_ma": "Short-term average ({a}) is below the long-term average ({b}): downtrend.", "rsi_hi": "RSI is {r}: looks overbought, a pull-back is possible.", "rsi_lo": "RSI is {r}: looks oversold, a bounce is possible.", "rsi_mid": "RSI is {r}: neither overbought nor oversold.", "mom_up": "Strong momentum: +{m}% over 20 days.", "mom_dn": "Weak momentum: {m}% over 20 days.", "mom_flat": "Flat momentum: {m}% over 20 days.", "vol": "Annualised volatility is {v}%: {k}.", "vol_hi": "high risk", "vol_mid": "moderate risk", "vol_lo": "low risk", "c_err": "Enter positive numbers in every field.", "c_err_long": "For a long trade the stop-loss must be below the entry.", "c_err_short": "For a short trade the stop-loss must be above the entry.", "c_max": "Max risk allowed", "c_ps": "Risk per share", "c_qty_l": "Shares to buy", "c_qty_s": "Shares to sell", "c_val": "Position value", "c_loss": "Loss if stop-loss hits", "c_tgt": "Target price (1 : {rr})", "c_prof": "Profit if target hits", "c_cap": "Quantity limited by your capital (no leverage assumed).", "c_ex": "Excludes brokerage, taxes and slippage.", "i_err": "Enter the issue price, GMP and issue size.", "v_avoid": "AVOID", "v_apply": "APPLY", "v_strong": "APPLY (strong)", "v_avoid_p": "GMP is below 15%. The listing gain is too small for the risk. Skip this IPO.", "v_apply_p": "GMP is 15–30%. Apply with 2–4 accounts (1 lot each).", "v_strong_p": "GMP is 30% or more. Apply with up to 4 accounts (1 lot each).", "gmp_pct": "GMP", "exp_list": "Expected listing price", "exp_range": "Possible range (±15%)", "r_size": "Retail portion", "r_lots": "Retail lots (approx. winners)", "r_band": "Retail size rating", "low": "Low", "med": "Medium", "high": "High", "acc_use": "Accounts to use", "ch_h": "Allotment chance", "ch_1": "With 1 account", "ch_n": "With {n} accounts", "ch_need": "Enter the retail subscription (on the last day) to estimate the chance.", "lt_h": "Long-term score", "lt_strong": "Strong fundamentals", "lt_mixed": "Mixed: read the RHP carefully", "lt_weak": "Weak: better for listing gain only, or skip", "lt_none": "Tick the checklist after reading the RHP (Sections IV, V and VI).", "n_hni": "Issue size is ₹2,000 crore or more: the HNI quota is also large, so HNIs can consider applying.", "n_sme": "SME IPO: bigger minimum investment, higher risk and lower liquidity.", "n_loss": "Loss-making company: only 10% for retail, and the risk is higher.", "n_small": "Retail portion is below ₹300 crore, so there are few lots and the allotment chance is low.", "n_gmp": "GMP is an unofficial grey-market estimate, not a guarantee. Listings can differ by 15% or more.", "n_pan": "1 PAN = 1 application. Apply for only 1 lot per PAN: retail winners get 1 lot either way.", "notes": "Points to note", "cr": "₹{v} cr", "cr_s": "Cr", "l_s": "L", "invested": "Invested {a} · Gain {g}", "times": "{x}× your money · Gain {g}", "years": "{y} years", "exact": "Exact: {y} years", "pa": "{x}% a year", "lose": "Your money loses buying power", "simple": "Simple estimate: {x}%", "no_wd": "No withdrawal", "forever": "Lasts forever", "covers": "Monthly return {a} covers the withdrawal", "yrs_m": "{y} yrs {m} months", "hundred": "100+ years", "total_wd": "Total withdrawn about {a}", "equity": "Equity", "gold": "Gold & silver", "bonds": "Bonds", "months": "Months", "fund_need": "Fund needed", "n_months": "{m} months", "pe_vc": "Very cheap", "pe_vc_a": "Invest more, consider a lump sum", "pe_c": "Cheap", "pe_c_a": "Invest more", "pe_f": "Fair", "pe_f_a": "Continue normal SIPs", "pe_o": "Overvalued", "pe_o_a": "Reduce SIPs, keep money in bonds"};</script>
+<script src="../assets/ipo.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

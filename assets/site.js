@@ -12,7 +12,7 @@
     if (btn) {
       const is = done.includes(btn.dataset.slug);
       btn.classList.toggle("is-done", is);
-      btn.textContent = is ? "✓ Completed" : "Mark lesson as complete";
+      btn.textContent = is ? btn.dataset.done : btn.dataset.todo;
     }
     const count = document.getElementById("done-count");
     if (count) count.textContent = done.length;
